@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cube Timer</title>
+
+  <style>
+  body {
+    text-align: center;
+    background-image:url("wallpaper.jpg");
+    background-size: cover;
+     background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    padding: 24px;
+  }
+  #clock { font-size: 56px; }
+  button {
+    font-size: 20px;
+    
+    padding: 16px 20px;
+    margin: 5px;
+  }
+  #clock {
+    color: white;
+  }
+  h1 {
+    color: white;
+  }
+  </style>
+
+</head>
+<body> 
+
+  <h1>Cube Timer</h1>
+  <p id="clock">0.00 s</p>
+  <button id="start" onclick="startTimer()">Start</button>
+  <button id="stop" onclick="stopTimer()">Stop</button>
+  <button id="reset" onclick="resetTimer()">Reset</button>
+  <script>
+    let startTime = 0;
+    let running = false;
+    
+    //this is startTimer() function
+    function startTimer() {
+        if(running) {
+            
+            return;
+        }
+        startTime = performance.now();
+        running = true;
+        document.getElementById("clock").textContent = "Timing...";
+        
+    }
+
+    function stopTimer() {
+        if (!running)  // if running is false, stopTimer will stop running
+        {
+            return;
+
+        }
+        let elapsedTime = (performance.now() - startTime) / 1000;
+        running = false;
+        startTime = 0;
+        document.getElementById("clock").textContent = elapsedTime.toFixed(3) + "s";
+
+    }
+    function resetTimer() {
+        running = false;
+        startTime = 0;
+        elapsedTime = 0;
+        document.getElementById("clock").textContent = "0.00 s";
+    }
+
+
+
+  </script>
+</body>
+</html>

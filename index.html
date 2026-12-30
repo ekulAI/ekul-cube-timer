@@ -37,11 +37,14 @@
   <h1>Cube Timer</h1>
   <p id="clock">0.00 s</p>
   <button id="start" onclick="startTimer()">Start</button>
-  <button id="stop" onclick="stopUpdates()">Stop</button>
+  <button id="stop" onclick="stopTimer()">Stop</button>
   <button id="reset" onclick="resetTimer()">Reset</button>
   <script>
     let startTime = 0;
     let running = false;
+
+    const clock = document.getElementById("clock");
+    let intervalId = null; 
     
     //this is startTimer() function
     function startTimer() {
@@ -51,8 +54,20 @@
         }
         startTime = performance.now();
         running = true;
-        document.getElementById("clock").textContent = "Timing...";
-        intervalId = setInterval(showTime, 20)
+        clock.textContent = "0.00s";
+        intervalId = setInterval(showTime, 20);
+        //showTime();
+    }
+
+     function showTime() {
+      const seconds = (performance.now() - startTime) / 1000;
+      clock.textContent = seconds.toFixed(2) + "s";
+    }
+    function stopUpdates() {
+         clearInterval(intervalId);
+         intervalId = null;
+         running = false;
+      
     }
 
     function stopTimer() {
@@ -61,33 +76,27 @@
             return;
 
         }
-        let elapsedTime = (performance.now() - startTime) / 1000;
-        running = false;
-        startTime = 0;
-        document.getElementById("clock").textContent = elapsedTime.toFixed(3) + "s";
+        
+        stopUpdates();
+        showTime();
+       
+        
+        
 
     }
     function resetTimer() {
-        running = false;
+        stopUpdates();
+        //running = false;
         startTime = 0;
-        elapsedTime = 0;
-        document.getElementById("clock").textContent = "0.00 s";
+        //elapsedTime = 0;
+        clock.textContent = "0.00s";
+        
     }
 
 
-const clock = document.getElementById("clock");
-let intervalId = null;
 
-function showTime() {
-  const seconds = (performance.now() - startTime) / 1000;
-  clock.textContent = seconds.toFixed(2) + "s";
-}
-function stopUpdates() {
-  (!running)
-  {clearInterval(intervalID);
-    intervalId = null;
-  }
-}
+   
+    
   </script>
 </body>
 </html>

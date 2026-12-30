@@ -52,7 +52,7 @@
         startTime = performance.now();
         running = true;
         document.getElementById("clock").textContent = "Timing...";
-        
+        intervalId = setInterval(showTime, 20)
     }
 
     function stopTimer() {
@@ -75,7 +75,19 @@
     }
 
 
+const clock = document.getElementById("clock");
+let intervalId = null;
 
+function showTime() {
+  const seconds = (performance.now() - startTime) / 1000;
+  clock.textContent = seconds.toFixed(2) + "s";
+}
+function stopUpdates() {
+  (!running)
+  {clearInterval(intervalID);
+    intervalId = null;
+  }
+}
   </script>
 </body>
 </html>
